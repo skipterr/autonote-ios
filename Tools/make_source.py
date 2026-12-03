@@ -42,7 +42,13 @@ source = {
         }],
         "appPermissions": {
             "entitlements": [],
-            "privacy": [],
+            # те же разрешения, что в Info.plist — иначе AltStore предупреждает при установке
+            "privacy": [
+                {"name": "Camera", "usageDescription": "Чтобы сфотографировать чек и записать расход."},
+                {"name": "Microphone", "usageDescription": "Чтобы записать расход голосом."},
+                {"name": "SpeechRecognition", "usageDescription": "Чтобы превратить твой голос в запись расхода."},
+                {"name": "PhotoLibrary", "usageDescription": "Чтобы выбрать фото чека из галереи."},
+            ],
         },
     }],
     "news": [],
