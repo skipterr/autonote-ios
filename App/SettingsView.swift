@@ -78,6 +78,8 @@ struct SettingsView: View {
                     Text("Ключ нужен, чтобы приложение само читало чеки и понимало голос. Он хранится только на этом телефоне.")
                 }
 
+                BackupSection()
+
                 Section {
                     Button { showWelcome = true } label: {
                         Label("Как пользоваться", systemImage: "sparkles.rectangle.stack")
