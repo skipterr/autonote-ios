@@ -3,7 +3,16 @@ name: Build IPA
 on:
   push:
     branches: [main]
+  # ручной запуск — это выпуск: сборка уходит в релиз и прилетает обновлением в AltStore
   workflow_dispatch:
+    inputs:
+      notes:
+        description: Что нового
+        required: false
+        default: Новая версия AutoNote
+
+permissions:
+  contents: write
 
 env:
   APP_VERSION: 1.${{ github.run_number }}
@@ -49,6 +58,16 @@ jobs:
           name: icon-preview
           path: App/Assets.xcassets/AppIcon.appiconset/icon.png
 
+      - name: Publish release for AltStore
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NOTES: ${{ inputs.notes }}
+        run: |
+          TAG="v$APP_VERSION"
+          python3 Tools/make_source.py "$APP_VERSION" "$TAG" AutoNote.ipa "$NOTES" apps.json
+          cp App/Assets.xcassets/AppIcon.appiconset/icon.png icon.png
+          gh release create "$TAG" AutoNote.ipa apps.json icon.png --title "AutoNote $APP_VERSION" --notes "$NOTES"
   # Скриншоты всех экранов в симуляторе (светлая и тёмная тема) — чтобы проверять дизайн без телефона
   screenshots:
     runs-on: macos-15
