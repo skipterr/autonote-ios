@@ -44,6 +44,9 @@ jobs:
           APP=build/Release-iphoneos/AutoNote.app
           /usr/libexec/PlistBuddy -c "Set :CFBundleShortVersionString $APP_VERSION" "$APP/Info.plist"
           /usr/libexec/PlistBuddy -c "Set :CFBundleVersion ${{ github.run_number }}" "$APP/Info.plist"
+          # временная подпись (как у Булька): без неё AltStore из источника не может прочитать приложение
+          codesign -f -s - "$APP"
+          codesign -dv "$APP" || true
           mkdir Payload
           cp -R "$APP" Payload/
           zip -qry AutoNote.ipa Payload
